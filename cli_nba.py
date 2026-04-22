@@ -98,7 +98,7 @@ def main():
         print("Trend:", report["trend"])
         print("Average:", report["avg"])
         print("STD:", report["std"])
-        print("Last 5:", report["last5"])
+        print("Last 5:", list(map(int, report["last5"])))
 
 
 if __name__ == "__main__":

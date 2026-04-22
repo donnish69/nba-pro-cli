@@ -108,7 +108,7 @@ def analyze_player_by_name(name, min_line, max_line, games):
 
     gamelog = playergamelog.PlayerGameLog(
         player_id=player["id"],
-        season="2023-24"
+        season="2025-26"
     )
 
     df = gamelog.get_data_frames()[0]
