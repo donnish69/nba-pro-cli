@@ -4,16 +4,16 @@ from nba_api.stats.endpoints import playergamelog
 from scipy.stats import norm
 
 
-# -------------------------
+
 # TEAMS
-# -------------------------
+
 def get_teams_list():
     return teams.get_teams()
 
 
-# -------------------------
+
 # FIND PLAYER
-# -------------------------
+
 def find_player_fuzzy(name):
 
     all_players = players.get_players()
@@ -27,9 +27,9 @@ def find_player_fuzzy(name):
     return None
 
 
-# -------------------------
+
 # GET PLAYERS BY TEAM
-# -------------------------
+
 def get_players_by_team(team_name):
 
     team_list = teams.get_teams()
@@ -49,9 +49,9 @@ def get_players_by_team(team_name):
     return df.to_dict("records")
 
 
-# -------------------------
+
 # HOT STREAK
-# -------------------------
+
 def hot_streak_report(player_name):
 
     player = find_player_fuzzy(player_name)
@@ -71,11 +71,11 @@ def hot_streak_report(player_name):
     last5 = points.head(5).values
 
     if np.mean(last5) > avg:
-        trend = "🔥 HOT"
+        trend = " HOT"
     elif np.mean(last5) < avg:
-        trend = "❄️ COLD"
+        trend = " COLD"
     else:
-        trend = "⚖️ NEUTRAL"
+        trend = " NEUTRAL"
 
     return {
         "name": player["full_name"],
@@ -86,22 +86,22 @@ def hot_streak_report(player_name):
     }
 
 
-# -------------------------
+
 # RISK LEVEL
-# -------------------------
+
 def risk_level(std):
 
     if std < 4:
-        return "🟢 LOW RISK"
+        return " LOW RISK"
     elif std < 7:
-        return "🟡 MEDIUM RISK"
+        return " MEDIUM RISK"
     else:
-        return "🔴 HIGH RISK"
+        return " HIGH RISK"
 
 
-# -------------------------
+
 # MAIN ANALYSIS
-# -------------------------
+
 def analyze_player_by_name(name, min_line, max_line, games):
 
     player = find_player_fuzzy(name)
@@ -125,7 +125,7 @@ def analyze_player_by_name(name, min_line, max_line, games):
 
     # trend
     last5 = points.head(5)
-    trend = "🔥 HOT" if np.mean(last5) > avg else "⚖️ NORMAL"
+    trend = " HOT" if np.mean(last5) > avg else "⚖️ NORMAL"
 
     lines = []
     best_pick = None
